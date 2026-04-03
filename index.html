@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriVerse — Butterfly Effect Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060c06;
+  --bg2: #0d150d;
+  --bg3: #121a12;
+  --surface: #182018;
+  --surface2: #1e281e;
+  --surface3: #243024;
+  --border: rgba(74,160,74,0.15);
+  --border2: rgba(74,160,74,0.32);
+  --green: #52c46a;
+  --green2: #2d7a42;
+  --green3: #1a4a28;
+  --green-dim: rgba(82,196,106,0.12);
+  --amber: #f0a500;
+  --amber-dim: rgba(240,165,0,0.12);
+  --red: #e84040;
+  --red-dim: rgba(232,64,64,0.1);
+  --blue: #4a9eff;
+  --teal: #2ec4a0;
+  --text: #c8e8c8;
+  --text2: #6a9a6a;
+  --text3: #3a5e3a;
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--display);min-height:100vh;overflow-x:hidden;}
+
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(82,196,106,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(82,196,106,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+
+.z1{position:relative;z-index:1;}
+
+/* ── HEADER ── */
+header{border-bottom:1px solid var(--border);padding:0 32px;position:sticky;top:0;background:rgba(6,12,6,0.93);backdrop-filter:blur(16px);z-index:200;}
+.hdr{max-width:1280px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:34px;height:34px;border:1.5px solid var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.logo-mark::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(82,196,106,0.15),transparent);}
+.logo-mark svg{width:18px;height:18px;z-index:1;}
+.logo-text{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-1px;color:var(--text);}
+.logo-text span{color:var(--green);}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.badge{padding:4px 10px;border-radius:4px;font-family:var(--mono);font-size:10px;letter-spacing:0.5px;display:flex;align-items:center;gap:5px;}
+.b-live{background:rgba(82,196,106,0.1);color:var(--green);border:1px solid var(--green2);}
+.b-sim{background:rgba(240,165,0,0.1);color:var(--amber);border:1px solid rgba(240,165,0,0.28);}
+.dot-pulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:dpulse 2s ease-in-out infinite;}
+@keyframes dpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+.nav-links{display:flex;gap:4px;}
+.nav-link{padding:6px 14px;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--text2);font-family:var(--display);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;text-decoration:none;}
+.nav-link:hover,.nav-link.active{color:var(--green);border-color:var(--border2);background:var(--green-dim);}
+
+/* ── HERO ── */
+.hero{padding:80px 32px 64px;border-bottom:1px solid var(--border);max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--green);}
+.hero h1{font-family:var(--display);font-size:clamp(44px,6vw,80px);font-weight:900;line-height:.92;letter-spacing:-3px;color:var(--text);margin-bottom:24px;}
+.hero h1 em{font-style:normal;color:var(--green);display:block;}
+.hero-sub{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:36px;max-width:500px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-p{padding:13px 28px;background:var(--green);color:#060c06;border:none;border-radius:7px;font-family:var(--display);font-weight:800;font-size:14px;cursor:pointer;transition:all .2s;letter-spacing:-.3px;}
+.btn-p:hover{background:#65d97e;transform:translateY(-2px);}
+.btn-g{padding:13px 28px;background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:7px;font-family:var(--display);font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;}
+.btn-g:hover{background:var(--surface);border-color:var(--green);color:var(--green);}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(82,196,106,0.06),transparent 60%);pointer-events:none;}
+.hc-label{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;}
+.hc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.hc-m{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.hc-m-l{font-size:11px;color:var(--text3);margin-bottom:4px;}
+.hc-m-v{font-family:var(--mono);font-size:22px;font-weight:700;}
+.risk-bar-wrap{margin-top:4px;}
+.risk-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:5px;}
+.risk-bar-bg{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.risk-bar-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+
+/* ── STAT STRIP ── */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);}
+.stat-cell{padding:28px 32px;border-right:1px solid var(--border);}
+.stat-cell:last-child{border-right:none;}
+.sc-label{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.sc-val{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--green);line-height:1;margin-bottom:5px;}
+.sc-desc{font-size:12px;color:var(--text3);}
+
+/* ── SECTION TABS ── */
+.section-nav{border-bottom:1px solid var(--border);padding:0 32px;background:var(--bg2);}
+.section-nav-inner{max-width:1280px;margin:0 auto;display:flex;gap:0;}
+.snav-btn{padding:16px 24px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text3);font-family:var(--display);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:-1px;}
+.snav-btn:hover{color:var(--text2);}
+.snav-btn.active{color:var(--green);border-bottom-color:var(--green);}
+
+/* ── SECTION PANELS ── */
+.section-panel{display:none;}
+.section-panel.active{display:block;}
+
+/* ── BUTTERFLY ENGINE PANEL ── */
+.engine-grid{display:grid;grid-template-columns:300px 1fr;min-height:620px;border-bottom:1px solid var(--border);}
+.eng-left{border-right:1px solid var(--border);padding:24px;display:flex;flex-direction:column;gap:18px;}
+.eng-right{padding:24px;}
+.panel-label{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px;}
+
+/* field map */
+.field-map{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.field-svg{width:100%;display:block;}
+
+/* sensor list */
+.sensor-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--surface);border:1px solid var(--border);border-radius:6px;}
+.si-name{font-size:11px;color:var(--text2);}
+.si-right{display:flex;align-items:center;gap:8px;}
+.si-bar{width:52px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.si-bar-fill{height:100%;border-radius:2px;}
+.si-val{font-family:var(--mono);font-size:12px;font-weight:700;min-width:36px;text-align:right;}
+
+/* scenario tabs */
+.scen-tabs{display:flex;gap:4px;margin-bottom:22px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:4px;}
+.stab{flex:1;padding:9px 10px;border-radius:6px;border:none;background:transparent;color:var(--text3);font-family:var(--display);font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;line-height:1.35;}
+.stab.active{background:var(--surface2);color:var(--green);border:1px solid var(--border2);}
+.stab:hover:not(.active){color:var(--text2);}
+
+/* timeline */
+.tl-section{margin-bottom:22px;}
+.tl-wklabels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px;}
+.tl-outer{height:6px;background:var(--surface);border:1px solid var(--border);border-radius:3px;position:relative;}
+.tl-prog{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .5s;}
+.tl-thumb{position:absolute;top:-6px;width:18px;height:18px;background:var(--green);border:2px solid var(--bg);border-radius:50%;transform:translateX(-50%);transition:left .5s;box-shadow:0 0 14px rgba(82,196,106,.55);}
+
+/* fork cards */
+.fork-card{border:1px solid var(--border);border-radius:9px;overflow:hidden;cursor:pointer;transition:all .18s;margin-bottom:8px;}
+.fork-card:hover{border-color:var(--border2);}
+.fork-card.sel-good{border-color:var(--green);background:rgba(82,196,106,.04);}
+.fork-card.sel-bad{border-color:var(--red);background:rgba(232,64,64,.04);}
+.fork-card.sel-warn{border-color:var(--amber);background:rgba(240,165,0,.04);}
+.fork-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);}
+.fork-ttl{font-size:13px;font-weight:700;}
+.fork-sub{font-size:11px;color:var(--text2);margin-top:2px;}
+.ftag{padding:3px 9px;border-radius:4px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.5px;}
+.ftag-s{background:rgba(82,196,106,.15);color:var(--green);}
+.ftag-d{background:rgba(232,64,64,.15);color:var(--red);}
+.ftag-w{background:rgba(240,165,0,.12);color:var(--amber);}
+.fork-chain{display:flex;align-items:center;padding:10px 14px;gap:5px;overflow-x:auto;scrollbar-width:none;}
+.fork-chain::-webkit-scrollbar{display:none;}
+.cn{padding:4px 9px;border-radius:4px;font-size:10px;white-space:nowrap;flex-shrink:0;}
+.cn-g{background:rgba(82,196,106,.1);color:var(--green);border:1px solid rgba(82,196,106,.3);}
+.cn-n{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.cn-w{background:rgba(240,165,0,.1);color:var(--amber);border:1px solid rgba(240,165,0,.3);}
+.cn-d{background:rgba(232,64,64,.1);color:var(--red);border:1px solid rgba(232,64,64,.3);}
+.csep{color:var(--text3);font-size:12px;flex-shrink:0;}
+
+/* butterfly alert */
+.bf-box{border-radius:9px;padding:16px;margin-bottom:20px;display:none;}
+.bf-box.show{display:block;}
+.bf-danger{border:1px solid rgba(232,64,64,.38);background:rgba(232,64,64,.06);}
+.bf-warn{border:1px solid rgba(240,165,0,.38);background:rgba(240,165,0,.05);}
+.bf-good{border:1px solid rgba(82,196,106,.38);background:rgba(82,196,106,.06);}
+.bf-ttl{font-size:13px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.bf-danger .bf-ttl{color:var(--red);}
+.bf-warn .bf-ttl{color:var(--amber);}
+.bf-good .bf-ttl{color:var(--green);}
+.bf-body{font-size:12px;line-height:1.75;color:var(--text2);}
+.bf-ico{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.bf-danger .bf-ico{background:rgba(232,64,64,.2);color:var(--red);}
+.bf-warn .bf-ico{background:rgba(240,165,0,.15);color:var(--amber);}
+.bf-good .bf-ico{background:rgba(82,196,106,.15);color:var(--green);}
+
+/* yield comparison */
+.yield-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.yc{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px;}
+.yc-lbl{font-size:11px;color:var(--text3);margin-bottom:10px;}
+.yc-bg{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.yc-fill{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1);}
+.yc-val{font-family:var(--mono);font-size:20px;font-weight:700;}
+.yc-diff{font-family:var(--mono);font-size:11px;margin-top:4px;}
+
+/* sim log */
+.sim-log{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px;font-family:var(--mono);font-size:11px;color:var(--text3);height:110px;overflow-y:auto;line-height:1.85;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.ll{display:block;}
+.lg{color:var(--green);}
+.la{color:var(--amber);}
+.lr{color:var(--red);}
+.lb{color:var(--blue);}
+
+/* ── FARM SIMULATION PANEL ── */
+.sim-panel{padding:32px;max-width:1280px;margin:0 auto;}
+.sim-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;}
+.sim-ctrl-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;}
+.scc-title{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.ctrl-name{font-size:12px;color:var(--text2);}
+.ctrl-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green);}
+.slider-wrap input[type=range]{width:100%;margin:0;accent-color:var(--green);}
+.ctrl-group{margin-bottom:14px;}
+.ctrl-group:last-child{margin-bottom:0;}
+
+/* FARM CANVAS */
+.farm-canvas-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;position:relative;}
+.farm-canvas-wrap canvas{width:100%;display:block;image-rendering:pixelated;}
+.canvas-overlay{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;pointer-events:none;}
+.co-badge{background:rgba(6,12,6,.85);border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-family:var(--mono);font-size:10px;color:var(--green);backdrop-filter:blur(6px);}
+
+/* FARM STATS */
+.farm-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px;}
+.fs-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px;}
+.fs-l{font-size:11px;color:var(--text3);margin-bottom:6px;}
+.fs-v{font-family:var(--mono);font-size:18px;font-weight:700;}
+.fs-bar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:6px;}
+.fs-bfill{height:100%;border-radius:2px;transition:width .8s;}
+
+/* GROWTH CHART */
+.growth-chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.gc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.gc-title{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;}
+.gc-legend{display:flex;gap:16px;}
+.gc-leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);}
+.gc-leg-dot{width:8px;height:8px;border-radius:2px;}
+
+/* SIM CONTROLS */
+.sim-controls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.sim-ctrl-btn{padding:9px 20px;background:transparent;border:1px solid var(--border2);border-radius:7px;color:var(--text);font-family:var(--display);font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;}
+.sim-ctrl-btn:hover{background:var(--surface);color:var(--green);border-color:var(--green);}
+.sim-ctrl-btn.running{background:var(--green-dim);color:var(--green);border-color:var(--green);}
+.season-label{font-family:var(--mono);font-size:12px;color:var(--text2);padding:9px 16px;background:var(--surface);border:1px solid var(--border);border-radius:7px;}
+
+/* EVENT LOG */
+.event-log{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px;font-family:var(--mono);font-size:11px;height:140px;overflow-y:auto;line-height:1.85;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+
+/* ── FEATURES ── */
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);}
+.feat{padding:36px 32px;border-right:1px solid var(--border);}
+.feat:last-child{border-right:none;}
+.feat-n{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:14px;}
+.feat-ttl{font-size:19px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:22px 32px;}
+.ftr{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text3);}
+.ftr-logo{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-1px;color:var(--text2);}
+.ftr-logo span{color:var(--green);}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}.hero-card{display:none;}
+  .stat-strip{grid-template-columns:repeat(2,1fr);}
+  .engine-grid{grid-template-columns:1fr;}
+  .eng-left{border-right:none;border-bottom:1px solid var(--border);}
+  .farm-stats{grid-template-columns:repeat(2,1fr);}
+  .features{grid-template-columns:1fr;}
+  .feat{border-right:none;border-bottom:1px solid var(--border);}
+  .sim-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr z1">
+    <a class="logo" href="#">
+      <div class="logo-mark">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 2C9 2 5 5 5 9C5 11.2 6.8 13 9 13C11.2 13 13 11.2 13 9C13 5 9 2 9 2Z" fill="rgba(82,196,106,0.9)"/>
+          <path d="M9 13V16M6 16H12" stroke="rgba(82,196,106,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="9" cy="9" r="2" fill="#060c06"/>
+        </svg>
+      </div>
+      <span class="logo-text">Agri<span>Verse</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" onclick="showSection('engine')" href="#">Butterfly Engine</a>
+      <a class="nav-link" onclick="showSection('simulation')" href="#">Farm Simulation</a>
+    </div>
+    <div class="hdr-right">
+      <span class="badge b-live"><span class="dot-pulse"></span>TWIN LIVE</span>
+      <span class="badge b-sim" id="hdr-sim">2,048 SIMS</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div style="border-bottom:1px solid var(--border)">
+  <div class="hero z1">
+    <div>
+      <div class="hero-eyebrow">Agentic AI · Agriculture · Workforce Augmentation</div>
+      <h1>Farm the<br><em>Future.</em><br>Before it<br>Happens.</h1>
+      <p class="hero-sub">AgriVerse runs 2,048 parallel timelines for every farm decision — tracing invisible 5-step cascades that turn small choices into season-defining outcomes.</p>
+      <div class="hero-actions">
+        <button class="btn-p" onclick="showSection('simulation');document.getElementById('sim-section').scrollIntoView({behavior:'smooth'})">Launch Farm Sim</button>
+        <button class="btn-g" onclick="showSection('engine');document.getElementById('eng-section').scrollIntoView({behavior:'smooth'})">Butterfly Engine</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">Live farm twin — Zone A · Season 3</div>
+      <div class="hc-metrics">
+        <div class="hc-m"><div class="hc-m-l">Yield forecast</div><div class="hc-m-v" style="color:var(--green)">4.1<span style="font-size:13px"> t/ha</span></div></div>
+        <div class="hc-m"><div class="hc-m-l">Butterfly risk</div><div class="hc-m-v" style="color:var(--amber)">7.4<span style="font-size:13px">/10</span></div></div>
+        <div class="hc-m"><div class="hc-m-l">Simulations</div><div class="hc-m-v" style="color:var(--blue)">2,048</div></div>
+        <div class="hc-m"><div class="hc-m-l">Warnings</div><div class="hc-m-v" style="color:var(--red)">1</div></div>
+      </div>
+      <div class="risk-bar-wrap">
+        <div class="risk-label"><span>Cascade risk — Zone B2</span><span style="color:var(--amber)">HIGH</span></div>
+        <div class="risk-bar-bg"><div class="risk-bar-fill" style="width:74%;background:linear-gradient(90deg,var(--green2),var(--amber))"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip z1">
+  <div class="stat-cell"><div class="sc-label">Simulations / decision</div><div class="sc-val" id="stat-sim">2,048</div><div class="sc-desc">parallel timelines forked</div></div>
+  <div class="stat-cell"><div class="sc-label">Cascade depth</div><div class="sc-val">5</div><div class="sc-desc">invisible steps traced</div></div>
+  <div class="stat-cell"><div class="sc-label">Avg warning lead time</div><div class="sc-val">6.4wk</div><div class="sc-desc">before visible symptom</div></div>
+  <div class="stat-cell"><div class="sc-label">Yield protection</div><div class="sc-val">↑37%</div><div class="sc-desc">loss prevented per season</div></div>
+</div>
+
+<!-- SECTION NAV -->
+<div class="section-nav z1">
+  <div class="section-nav-inner">
+    <button class="snav-btn active" onclick="showSection('engine')">Butterfly Effect Engine</button>
+    <button class="snav-btn" onclick="showSection('simulation')">Farm Simulation</button>
+  </div>
+</div>
+
+<!-- ENGINE SECTION -->
+<div class="section-panel active z1" id="eng-section">
+  <div class="engine-grid">
+    <!-- LEFT -->
+    <div class="eng-left">
+      <div class="panel-label">Field digital twin — Zone A</div>
+      <div class="field-map">
+        <svg class="field-svg" viewBox="0 0 272 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="272" height="200" fill="#0d150d"/>
+          <rect x="8" y="8" width="78" height="78" rx="5" fill="#182018" stroke="rgba(82,196,106,0.28)" stroke-width=".6"/>
+          <rect x="96" y="8" width="78" height="78" rx="5" fill="#1c2a1c" stroke="rgba(82,196,106,0.28)" stroke-width=".6"/>
+          <rect x="184" y="8" width="80" height="78" rx="5" fill="#162216" stroke="rgba(82,196,106,0.28)" stroke-width=".6"/>
+          <rect x="8" y="96" width="78" height="96" rx="5" fill="#1c2a1c" stroke="rgba(82,196,106,0.28)" stroke-width=".6"/>
+          <rect x="96" y="96" width="78" height="96" rx="5" fill="#2a1818" stroke="rgba(232,64,64,.55)" stroke-width="1.2"/>
+          <rect x="184" y="96" width="80" height="96" rx="5" fill="#182018" stroke="rgba(82,196,106,0.28)" stroke-width=".6"/>
+          <rect x="96" y="96" width="78" height="96" rx="5" fill="rgba(232,64,64,.05)"/>
+          <circle cx="110" cy="130" r="16" fill="rgba(232,64,64,.13)"/>
+          <circle cx="148" cy="158" r="11" fill="rgba(232,64,64,.1)"/>
+          <circle cx="162" cy="128" r="8" fill="rgba(232,64,64,.08)"/>
+          <text x="47" y="50" font-family="Space Mono" font-size="9" fill="rgba(82,196,106,.55)" text-anchor="middle">A1</text>
+          <text x="135" y="50" font-family="Space Mono" font-size="9" fill="rgba(82,196,106,.8)" text-anchor="middle">A2</text>
+          <text x="224" y="50" font-family="Space Mono" font-size="9" fill="rgba(82,196,106,.5)" text-anchor="middle">A3</text>
+          <text x="47" y="148" font-family="Space Mono" font-size="9" fill="rgba(82,196,106,.55)" text-anchor="middle">B1</text>
+          <text x="135" y="144" font-family="Space Mono" font-size="8.5" fill="rgba(232,64,64,.95)" text-anchor="middle">B2</text>
+          <text x="135" y="156" font-family="Space Mono" font-size="8" fill="rgba(232,64,64,.8)" text-anchor="middle">RISK</text>
+          <text x="224" y="148" font-family="Space Mono" font-size="9" fill="rgba(82,196,106,.55)" text-anchor="middle">B3</text>
+          <circle cx="47" cy="22" r="3" fill="rgba(82,196,106,.8)"/>
+          <circle cx="135" cy="22" r="3" fill="rgba(82,196,106,.8)"/>
+          <circle cx="224" cy="22" r="3" fill="rgba(82,196,106,.8)"/>
+          <circle cx="47" cy="110" r="3" fill="rgba(82,196,106,.8)"/>
+          <circle cx="135" cy="110" r="3.5" fill="rgba(232,64,64,.9)"/>
+          <circle cx="224" cy="110" r="3" fill="rgba(82,196,106,.8)"/>
+          <text x="16" y="192" font-family="Space Mono" font-size="8" fill="rgba(82,196,106,.5)">● Healthy</text>
+          <text x="96" y="192" font-family="Space Mono" font-size="8" fill="rgba(232,64,64,.6)">● At risk</text>
+          <text x="168" y="192" font-family="Space Mono" font-size="8" fill="rgba(74,158,255,.5)">● Sensor</text>
+        </svg>
+      </div>
+      <div class="panel-label">Live sensor feed</div>
+      <div id="sensor-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="eng-right">
+      <div class="scen-tabs" id="scen-tabs">
+        <button class="stab active" onclick="setScenario(0)">Skip Irrigation<br>Week 3</button>
+        <button class="stab" onclick="setScenario(1)">Early Fertilizer<br>Week 2</button>
+        <button class="stab" onclick="setScenario(2)">Delay Harvest<br>Week 14</button>
+      </div>
+      <div class="tl-section">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;"><span>Season timeline</span><span id="wk-display">Week 3 of 16</span></div>
+        <div class="tl-wklabels"><span>Wk 1</span><span>Wk 4</span><span>Wk 8</span><span>Wk 12</span><span>Wk 16</span></div>
+        <div class="tl-outer">
+          <div class="tl-prog" id="tl-prog" style="width:18.75%"></div>
+          <div class="tl-thumb" id="tl-thumb" style="left:18.75%"></div>
+        </div>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Decision forks — select to trace cascade</div>
+      <div id="forks-grid"></div>
+      <div class="bf-box" id="bf-box">
+        <div class="bf-ttl"><span class="bf-ico" id="bf-ico"></span><span id="bf-ttl-txt"></span></div>
+        <div class="bf-body" id="bf-body-txt"></div>
+      </div>
+      <div class="yield-row" id="yield-row"></div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Simulation log</div>
+      <div class="sim-log" id="sim-log">
+        <span class="ll lb">▸ AgriVerse v3.0.0 — Monte Carlo engine ready</span>
+        <span class="ll lg">▸ Digital twin synced — 847 sensors active</span>
+        <span class="ll">▸ Awaiting decision input...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATION SECTION -->
+<div class="section-panel z1" id="sim-section">
+  <div class="sim-panel">
+
+    <!-- CONTROLS ROW -->
+    <div class="sim-top">
+      <div class="sim-ctrl-card">
+        <div class="scc-title">Weather Controls</div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Rainfall</span><span class="ctrl-val" id="cv-rain">60%</span></div>
+          <div class="slider-wrap"><input type="range" min="0" max="100" value="60" id="sl-rain" oninput="updateSim()"></div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Temperature</span><span class="ctrl-val" id="cv-temp">24°C</span></div>
+          <div class="slider-wrap"><input type="range" min="10" max="45" value="24" id="sl-temp" oninput="updateSim()"></div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Sunlight hours</span><span class="ctrl-val" id="cv-sun">8h</span></div>
+          <div class="slider-wrap"><input type="range" min="2" max="14" value="8" id="sl-sun" oninput="updateSim()"></div>
+        </div>
+      </div>
+
+      <div class="sim-ctrl-card">
+        <div class="scc-title">Farm Inputs</div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Irrigation</span><span class="ctrl-val" id="cv-irr">70%</span></div>
+          <div class="slider-wrap"><input type="range" min="0" max="100" value="70" id="sl-irr" oninput="updateSim()"></div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Fertilizer (N)</span><span class="ctrl-val" id="cv-fert">50%</span></div>
+          <div class="slider-wrap"><input type="range" min="0" max="100" value="50" id="sl-fert" oninput="updateSim()"></div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Pesticide</span><span class="ctrl-val" id="cv-pest">40%</span></div>
+          <div class="slider-wrap"><input type="range" min="0" max="100" value="40" id="sl-pest" oninput="updateSim()"></div>
+        </div>
+      </div>
+
+      <div class="sim-ctrl-card">
+        <div class="scc-title">Crop Profile</div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Crop type</span>
+            <select id="sl-crop" onchange="updateSim()" style="background:var(--bg3);color:var(--green);border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-family:var(--mono);font-size:11px;">
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="maize">Maize</option>
+              <option value="cotton">Cotton</option>
+            </select>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Soil quality</span><span class="ctrl-val" id="cv-soil">65%</span></div>
+          <div class="slider-wrap"><input type="range" min="10" max="100" value="65" id="sl-soil" oninput="updateSim()"></div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-row"><span class="ctrl-name">Field size</span><span class="ctrl-val" id="cv-field">50 ha</span></div>
+          <div class="slider-wrap"><input type="range" min="5" max="200" value="50" id="sl-field" oninput="updateSim()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIM CONTROLS -->
+    <div class="sim-controls">
+      <button class="sim-ctrl-btn" id="btn-run" onclick="toggleSim()">▶ Run Season</button>
+      <button class="sim-ctrl-btn" onclick="resetSim()">↺ Reset</button>
+      <button class="sim-ctrl-btn" onclick="skipToHarvest()">⏩ Skip to Harvest</button>
+      <span class="season-label" id="season-label">Season 1 · Week 0 / 16</span>
+    </div>
+
+    <!-- FARM CANVAS -->
+    <div class="farm-canvas-wrap">
+      <canvas id="farm-canvas" width="1200" height="400"></canvas>
+      <div class="canvas-overlay">
+        <div class="co-badge" id="co-week">Week 0 — Pre-season</div>
+        <div class="co-badge" id="co-growth">Growth: 0%</div>
+        <div class="co-badge" id="co-threat" style="color:var(--amber);display:none">⚠ Threat detected</div>
+      </div>
+    </div>
+
+    <!-- FARM STATS -->
+    <div class="farm-stats">
+      <div class="fs-card"><div class="fs-l">Yield forecast</div><div class="fs-v" id="fs-yield" style="color:var(--green)">— t/ha</div><div class="fs-bar"><div class="fs-bfill" id="fsb-yield" style="width:0%;background:var(--green)"></div></div></div>
+      <div class="fs-card"><div class="fs-l">Soil health</div><div class="fs-v" id="fs-soil" style="color:var(--green)">—%</div><div class="fs-bar"><div class="fs-bfill" id="fsb-soil" style="width:0%;background:var(--teal)"></div></div></div>
+      <div class="fs-card"><div class="fs-l">Water stress</div><div class="fs-v" id="fs-water" style="color:var(--blue)">—%</div><div class="fs-bar"><div class="fs-bfill" id="fsb-water" style="width:0%;background:var(--blue)"></div></div></div>
+      <div class="fs-card"><div class="fs-l">Pest pressure</div><div class="fs-v" id="fs-pest" style="color:var(--green)">—%</div><div class="fs-bar"><div class="fs-bfill" id="fsb-pest" style="width:0%;background:var(--red)"></div></div></div>
+      <div class="fs-card"><div class="fs-l">Est. revenue</div><div class="fs-v" id="fs-rev" style="color:var(--amber)">—</div><div class="fs-bar"><div class="fs-bfill" id="fsb-rev" style="width:0%;background:var(--amber)"></div></div></div>
+    </div>
+
+    <!-- GROWTH CHART -->
+    <div class="growth-chart-wrap" style="margin-bottom:24px;">
+      <div class="gc-header">
+        <div class="gc-title">Season growth curve</div>
+        <div class="gc-legend">
+          <div class="gc-leg-item"><div class="gc-leg-dot" style="background:var(--green)"></div>Yield %</div>
+          <div class="gc-leg-item"><div class="gc-leg-dot" style="background:var(--blue)"></div>Water</div>
+          <div class="gc-leg-item"><div class="gc-leg-dot" style="background:var(--red)"></div>Pest</div>
+        </div>
+      </div>
+      <canvas id="chart-canvas" width="900" height="180" style="width:100%;display:block;"></canvas>
+    </div>
+
+    <!-- EVENT LOG -->
+    <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">AgriVerse event log</div>
+    <div class="event-log" id="event-log">
+      <span class="ll lb">▸ AgriVerse Farm Simulation v3.0 ready</span>
+      <span class="ll lg">▸ Adjust controls and press "Run Season" to begin</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features z1">
+  <div class="feat"><div class="feat-n">01 — Data Layer</div><div class="feat-ttl">Real-time farm twin</div><div class="feat-desc">847 IoT sensors, drone multispectral imagery every 48h, satellite NDVI, and hyperlocal weather — all fused into a living computational replica updated hourly.</div></div>
+  <div class="feat"><div class="feat-n">02 — Simulation Engine</div><div class="feat-ttl">2,048 parallel timelines</div><div class="feat-desc">Every decision spawns thousands of Monte Carlo simulations with varied weather, pest probability, and market assumptions — giving a probability distribution, not just a prediction.</div></div>
+  <div class="feat"><div class="feat-n">03 — Butterfly Detector</div><div class="feat-ttl">Invisible cascade tracing</div><div class="feat-desc">Causal graph modeling finds 5-step hidden chains. Surfaces warnings 6 weeks before visible symptoms appear — the most powerful early warning system in precision agriculture.</div></div>
+</div>
+
+<footer class="z1">
+  <div class="ftr">
+    <span class="ftr-logo">Agri<span>Verse</span></span>
+    <span><span class="dot-pulse" style="display:inline-block;margin-right:6px;"></span>Digital Twin Active · 847 Sensors · 2,048 Simulations Running</span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════
+   SECTION NAVIGATION
+════════════════════════════════ */
+function showSection(id) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.snav-btn').forEach((b,i) => b.classList.toggle('active', (i===0&&id==='engine')||(i===1&&id==='simulation')));
+  document.querySelectorAll('.nav-link').forEach((b,i) => b.classList.toggle('active', (i===0&&id==='engine')||(i===1&&id==='simulation')));
+  document.getElementById(id==='engine'?'eng-section':'sim-section').classList.add('active');
+}
+
+/* ════════════════════════════════
+   BUTTERFLY ENGINE DATA
+════════════════════════════════ */
+const SCENARIOS = [
+  {
+    week:3, pct:18.75,
+    forks:[
+      {label:'Irrigate as scheduled',sub:'22mm — standard protocol',tag:'SAFE',tc:'ftag-s',cc:'sel-good',
+       chain:[{t:'Soil 68%',c:'cn-g'},{t:'Root growth stable',c:'cn-n'},{t:'Fungal risk low',c:'cn-g'},{t:'4.1 t/ha',c:'cn-g'}],
+       alert:null,bA:82,vA:'4.1 t/ha',dA:'Baseline',dAc:'#52c46a',lA:'Irrigate',bB:82,vB:'4.1 t/ha',dB:'+0%',dBc:'#6a9a6a',lB:'Irrigate'},
+      {label:'Skip irrigation',sub:'Save water — risk soil stress',tag:'DANGER',tc:'ftag-d',cc:'sel-bad',
+       chain:[{t:'Soil drops 41%',c:'cn-w'},{t:'Root contraction wk4',c:'cn-w'},{t:'Micro-cracks wk5',c:'cn-w'},{t:'Fusarium entry wk7',c:'cn-d'},{t:'−37% yield',c:'cn-d'}],
+       alert:{type:'danger',title:'Butterfly effect — 5-step invisible cascade',body:'Skipping irrigation drops soil moisture below 45%. Root contraction causes micro-fractures in topsoil by week 5 — creating Fusarium entry points. By week 7 a fungal bloom covers 60% of the field. No visible symptoms until week 9. Intervention then costs 3× more and 37% yield loss is locked in. Completely invisible to standard monitoring.'},
+       bA:82,vA:'4.1 t/ha',dA:'Irrigate',dAc:'#52c46a',lA:'Baseline',bB:51,vB:'2.6 t/ha',dB:'−37% yield loss',dBc:'#e84040',lB:'Skip'},
+      {label:'Irrigate 50%',sub:'Partial — water constrained',tag:'CAUTION',tc:'ftag-w',cc:'sel-warn',
+       chain:[{t:'Soil 52%',c:'cn-n'},{t:'Mild root stress',c:'cn-w'},{t:'Pest pressure +12%',c:'cn-w'},{t:'3.7 t/ha',c:'cn-w'}],
+       alert:{type:'warn',title:'Moderate cascade risk — monitor weeks 4–6',body:'Partial irrigation keeps moisture above crisis threshold but creates mild root stress. 34% probability of elevated aphid pressure by week 6, compounding to a 10% yield reduction. Acceptable if water is constrained — monitor zone B2 closely in weeks 4–6.'},
+       bA:82,vA:'4.1 t/ha',dA:'Full irrigate',dAc:'#52c46a',lA:'Full',bB:74,vB:'3.7 t/ha',dB:'−10% yield',dBc:'#f0a500',lB:'50%'}
+    ],
+    sensors:[
+      {name:'Soil moisture — B2',val:'41%',pct:41,col:'#e84040'},
+      {name:'Soil temp',val:'24°C',pct:60,col:'#f0a500'},
+      {name:'NDVI index',val:'0.71',pct:71,col:'#52c46a'},
+      {name:'Humidity',val:'68%',pct:68,col:'#4a9eff'},
+      {name:'Wind speed',val:'12 km/h',pct:30,col:'#52c46a'}
+    ]
+  },
+  {
+    week:2, pct:12.5,
+    forks:[
+      {label:'Wait until week 5',sub:'Standard timing — roots mature',tag:'SAFE',tc:'ftag-s',cc:'sel-good',
+       chain:[{t:'Roots mature',c:'cn-g'},{t:'Full N uptake',c:'cn-g'},{t:'No leaching',c:'cn-g'},{t:'4.2 t/ha',c:'cn-g'}],
+       alert:null,bA:84,vA:'4.2 t/ha',dA:'Baseline',dAc:'#52c46a',lA:'Wait',bB:84,vB:'4.2 t/ha',dB:'+0%',dBc:'#6a9a6a',lB:'Wait'},
+      {label:'Apply fertilizer now',sub:'Week 2 — roots still immature',tag:'DANGER',tc:'ftag-d',cc:'sel-bad',
+       chain:[{t:'N surplus wk2',c:'cn-w'},{t:'Root burn wk3',c:'cn-d'},{t:'pH drop wk4',c:'cn-w'},{t:'Microbiome collapse wk6',c:'cn-d'},{t:'−28% + next season',c:'cn-d'}],
+       alert:{type:'danger',title:'Premature fertilizer cascade — multi-season damage',body:'Applying nitrogen at week 2 while roots are immature creates an unabsorbable surplus. Excess N acidifies soil to pH 5.8 by week 4. This triggers bacterial community collapse by week 6 — permanently reducing natural N-fixing capacity. Yield loss: 28% this season, estimated 15% degraded capacity next season.'},
+       bA:84,vA:'4.2 t/ha',dA:'Wait',dAc:'#52c46a',lA:'Baseline',bB:60,vB:'3.0 t/ha',dB:'−28% yield loss',dBc:'#e84040',lB:'Apply now'}
+    ],
+    sensors:[
+      {name:'Soil moisture',val:'74%',pct:74,col:'#52c46a'},
+      {name:'Soil pH',val:'6.4',pct:64,col:'#52c46a'},
+      {name:'N concentration',val:'High',pct:80,col:'#f0a500'},
+      {name:'NDVI index',val:'0.58',pct:58,col:'#f0a500'},
+      {name:'Soil temp',val:'19°C',pct:47,col:'#52c46a'}
+    ]
+  },
+  {
+    week:14, pct:87.5,
+    forks:[
+      {label:'Harvest now',sub:'Grain at 14.2% moisture — peak',tag:'OPTIMAL',tc:'ftag-s',cc:'sel-good',
+       chain:[{t:'Peak quality',c:'cn-g'},{t:'Min drying cost',c:'cn-g'},{t:'Market high',c:'cn-g'},{t:'+$820/ha',c:'cn-g'}],
+       alert:{type:'good',title:'Optimal harvest window — act now',body:'Current grain moisture of 14.2% is at the ideal harvest point. Market price is at a seasonal peak. 78% probability of rain by week 15. Delaying risks lodging — stems collapsing under wet grain weight — causing up to 22% irreversible field losses and expensive emergency drying.'},
+       bA:90,vA:'$820/ha',dA:'Optimal',dAc:'#52c46a',lA:'Harvest now',bB:90,vB:'$820/ha',dB:'Act now',dBc:'#52c46a',lB:'Harvest now'},
+      {label:'Delay 1 week',sub:'Wait for lower grain moisture',tag:'DANGER',tc:'ftag-d',cc:'sel-bad',
+       chain:[{t:'Rain arrives wk15',c:'cn-w'},{t:'Grain rewets 18%',c:'cn-w'},{t:'Lodging 30% field',c:'cn-d'},{t:'Emergency drying',c:'cn-d'},{t:'−$1,300/ha swing',c:'cn-d'}],
+       alert:{type:'danger',title:'1-week delay — $1,300/ha catastrophic swing',body:'Delaying harvest by one week creates 78% probability of encountering the approaching rain system. Re-wetted grain at 18% triggers lodging across 30% of the field within 4 days. Emergency drying costs $180/ha plus 22% yield loss. A 7-day delay converts a $820/ha profit into a $480/ha loss.'},
+       bA:90,vA:'$820/ha',dA:'Harvest now',dAc:'#52c46a',lA:'Now',bB:20,vB:'−$480/ha',dB:'−$1,300/ha swing',dBc:'#e84040',lB:'Delay'}
+    ],
+    sensors:[
+      {name:'Grain moisture',val:'14.2%',pct:14,col:'#52c46a'},
+      {name:'Humidity',val:'52%',pct:52,col:'#f0a500'},
+      {name:'Rain probability 7d',val:'78%',pct:78,col:'#e84040'},
+      {name:'Market price',val:'High',pct:88,col:'#52c46a'},
+      {name:'Field dryness',val:'Good',pct:75,col:'#52c46a'}
+    ]
+  }
+];
+
+let curS = 0, selFork = 1;
+let logLines = [];
+
+function setScenario(i) {
+  curS = i;selFork=1;
+  document.querySelectorAll('.stab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  renderEngine();
+  addLog(`▸ Scenario: ${['Skip Irrigation wk3','Early Fertilizer wk2','Delay Harvest wk14'][i]}`,'lb');
+  addLog(`▸ Forking ${[2048,1536,3200][i].toLocaleString()} timelines...`,'lg');
+  setTimeout(()=>addLog('▸ Butterfly detector scanning...','la'),400);
+  setTimeout(()=>addLog(selFork===1?'▸ CASCADE DETECTED — checking cascade depth...':'▸ Risk assessment complete','lr'),900);
+}
+
+function selectFork(i) {
+  selFork=i;renderForks();renderAlert();renderYield();
+  const f=SCENARIOS[curS].forks[i];
+  addLog(`▸ Fork selected: "${f.label}"`,'lb');
+  addLog(`▸ Tracing ${f.chain.length}-step causal chain...`,f.tc.includes('d')?'lr':f.tc.includes('w')?'la':'lg');
+  setTimeout(()=>{
+    if(f.alert&&f.alert.type==='danger')addLog('▸ BUTTERFLY EFFECT CONFIRMED — cascade lock-in','lr');
+    else if(f.alert&&f.alert.type==='warn')addLog('▸ Moderate cascade risk detected','la');
+    else addLog('▸ Timeline safe — no cascade detected','lg');
+  },600);
+}
+
+function renderEngine() {
+  const s=SCENARIOS[curS];
+  document.getElementById('tl-prog').style.width=s.pct+'%';
+  document.getElementById('tl-thumb').style.left=s.pct+'%';
+  document.getElementById('wk-display').textContent=`Week ${s.week} of 16`;
+  renderSensors();renderForks();renderAlert();renderYield();
+}
+
+function renderSensors() {
+  const s=SCENARIOS[curS];
+  document.getElementById('sensor-list').innerHTML=s.sensors.map(sr=>`
+    <div class="sensor-item">
+      <div class="si-name">${sr.name}</div>
+      <div class="si-right">
+        <div class="si-bar"><div class="si-bar-fill" style="width:${sr.pct}%;background:${sr.col}"></div></div>
+        <div class="si-val" style="color:${sr.col}">${sr.val}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderForks() {
+  const s=SCENARIOS[curS];
+  document.getElementById('forks-grid').innerHTML=s.forks.map((f,i)=>{
+    const chain=f.chain.map((c,ci)=>`${ci>0?'<span class="csep">›</span>':''}<span class="cn ${c.c}">${c.t}</span>`).join('');
+    return `<div class="fork-card ${i===selFork?f.cc:''}" onclick="selectFork(${i})">
+      <div class="fork-hdr"><div><div class="fork-ttl">${f.label}</div><div class="fork-sub">${f.sub}</div></div><span class="ftag ${f.tc}">${f.tag}</span></div>
+      <div class="fork-chain">${chain}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAlert() {
+  const f=SCENARIOS[curS].forks[selFork];
+  const el=document.getElementById('bf-box');
+  el.className='bf-box';
+  if(!f.alert)return;
+  el.classList.add('show','bf-'+f.alert.type);
+  document.getElementById('bf-ico').textContent=f.alert.type==='good'?'✓':'!';
+  document.getElementById('bf-ttl-txt').textContent=f.alert.title;
+  document.getElementById('bf-body-txt').textContent=f.alert.body;
+}
+
+function renderYield() {
+  const f=SCENARIOS[curS].forks[selFork];
+  const bcol=f.bB<60?'#e84040':f.bB<78?'#f0a500':'#52c46a';
+  document.getElementById('yield-row').innerHTML=`
+    <div class="yc"><div class="yc-lbl">${f.lA}</div><div class="yc-bg"><div class="yc-fill" id="yf-a" style="width:0%;background:#52c46a"></div></div><div class="yc-val" style="color:#52c46a">${f.vA}</div><div class="yc-diff" style="color:${f.dAc}">${f.dA}</div></div>
+    <div class="yc"><div class="yc-lbl">${f.lB}</div><div class="yc-bg"><div class="yc-fill" id="yf-b" style="width:0%;background:${bcol}"></div></div><div class="yc-val" style="color:${bcol}">${f.vB}</div><div class="yc-diff" style="color:${f.dBc}">${f.dB}</div></div>`;
+  setTimeout(()=>{
+    const a=document.getElementById('yf-a');const b=document.getElementById('yf-b');
+    if(a)a.style.width=f.bA+'%';if(b)b.style.width=f.bB+'%';
+  },80);
+}
+
+function addLog(msg,cls='') {
+  const el=document.getElementById('sim-log');
+  const sp=document.createElement('span');sp.className='ll '+cls;sp.textContent=msg;
+  el.appendChild(sp);el.scrollTop=el.scrollHeight;
+  logLines.push(sp);if(logLines.length>50){logLines[0].remove();logLines.shift();}
+}
+
+renderEngine();
+addLog('▸ Scenario loaded: Skip Irrigation Week 3','lb');
+addLog('▸ 2,048 timelines forked and evaluated','lg');
+addLog('▸ Select a decision fork to trace cascade','la');
+
+/* ════════════════════════════════
+   FARM SIMULATION
+════════════════════════════════ */
+const canvas = document.getElementById('farm-canvas');
+const ctx = canvas.getContext('2d');
+const chartCanvas = document.getElementById('chart-canvas');
+const chartCtx = chartCanvas.getContext('2d');
+
+let simRunning = false;
+let simWeek = 0;
+let simSeason = 1;
+let simInterval = null;
+let chartData = { yield:[], water:[], pest:[] };
+let evtLines = [];
+
+const CROP_COLORS = {
+  wheat:  {s1:'#1a3a10',s2:'#2d5e18',s3:'#4a8a28',s4:'#8bc34a',s5:'#c8a020',harvest:'#d4a020'},
+  rice:   {s1:'#0d2a1a',s2:'#1a4a28',s3:'#2a7a48',s4:'#3cb86a',s5:'#5ad680',harvest:'#4ac460'},
+  maize:  {s1:'#1a2a0a',s2:'#2a4a10',s3:'#3a6a18',s4:'#60a028',s5:'#90c040',harvest:'#c0a030'},
+  cotton: {s1:'#1a1a2a',s2:'#282848',s3:'#3a3a6a',s4:'#5a5aaa',s5:'#9090cc',harvest:'#e0e0f0'}
+};
+
+function getCropStage(week) {
+  if(week<=2)return 's1';
+  if(week<=5)return 's2';
+  if(week<=8)return 's3';
+  if(week<=12)return 's4';
+  if(week<=15)return 's5';
+  return 'harvest';
+}
+
+function drawFarm() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const crop = document.getElementById('sl-crop').value;
+  const colors = CROP_COLORS[crop];
+  const stage = getCropStage(simWeek);
+  const col = colors[stage];
+  const irr = parseInt(document.getElementById('sl-irr').value);
+  const rain = parseInt(document.getElementById('sl-rain').value);
+  const pest = calcPest();
+  const growth = Math.min(simWeek/16, 1);
+
+  // Sky gradient
+  const skyG = ctx.createLinearGradient(0,0,0,H*0.35);
+  skyG.addColorStop(0,'#060e0a');skyG.addColorStop(1,'#0d1f10');
+  ctx.fillStyle=skyG;ctx.fillRect(0,0,W,H*0.35);
+
+  // Stars
+  ctx.fillStyle='rgba(200,240,200,0.4)';
+  for(let i=0;i<40;i++){
+    const sx=(i*137+simWeek*7)%W;
+    const sy=(i*89)%(H*0.3);
+    ctx.beginPath();ctx.arc(sx,sy,0.8,0,Math.PI*2);ctx.fill();
+  }
+
+  // Sun/Moon
+  const timeOfDay = (simWeek%2)/2;
+  const sunX = 80+timeOfDay*(W-160);
+  ctx.fillStyle=simWeek>0?'rgba(240,200,80,0.9)':'rgba(180,200,220,0.5)';
+  ctx.beginPath();ctx.arc(sunX,40,16,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(240,200,80,0.15)';
+  ctx.beginPath();ctx.arc(sunX,40,28,0,Math.PI*2);ctx.fill();
+
+  // Ground base
+  const gndG = ctx.createLinearGradient(0,H*0.35,0,H);
+  gndG.addColorStop(0,'#0a1a08');gndG.addColorStop(1,'#050d04');
+  ctx.fillStyle=gndG;ctx.fillRect(0,H*0.35,W,H*0.65);
+
+  // Soil rows
+  const rowCount = 18;
+  const rowH = (H*0.5)/rowCount;
+  for(let r=0;r<rowCount;r++){
+    const ry = H*0.4 + r*rowH;
+    const shade = r%2===0?'rgba(20,40,15,0.6)':'rgba(10,20,8,0.4)';
+    ctx.fillStyle=shade;
+    ctx.fillRect(0,ry,W,rowH);
+  }
+
+  // CROPS
+  if(simWeek>0) {
+    const numPlants = Math.floor(60 + growth*80);
+    const plantH = 20+growth*90;
+    const plantSpread = growth*12;
+    for(let i=0;i<numPlants;i++){
+      const px = (i/(numPlants-1))*W;
+      const py = H*0.72 - growth*20;
+      drawPlant(px, py, plantH, plantSpread, col, stage, growth, pest, i);
+    }
+  }
+
+  // WATER / IRRIGATION EFFECT
+  if((irr>60||rain>70)&&simWeek>0) {
+    const drops = Math.floor((irr+rain)/20);
+    for(let d=0;d<drops;d++){
+      const dx=((d*173+simWeek*31)%W);
+      const dy=H*0.35+((d*89+simWeek*17)%(H*0.4));
+      ctx.strokeStyle='rgba(74,158,255,0.3)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+2,dy+8);ctx.stroke();
+    }
+  }
+
+  // PEST INDICATOR
+  if(pest>50) {
+    for(let p=0;p<Math.floor(pest/15);p++){
+      const bx=((p*211+simWeek*43)%W);
+      const by=H*0.55+((p*137+simWeek*29)%(H*0.25));
+      ctx.fillStyle='rgba(232,64,64,0.7)';
+      ctx.beginPath();ctx.arc(bx,by,2.5,0,Math.PI*2);ctx.fill();
+    }
+  }
+
+  // Horizon line
+  ctx.strokeStyle='rgba(82,196,106,0.12)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,H*0.38);ctx.lineTo(W,H*0.38);ctx.stroke();
+
+  // HARVEST GLOW
+  if(stage==='harvest') {
+    const hg=ctx.createLinearGradient(0,H*0.5,0,H);
+    hg.addColorStop(0,'rgba(200,160,32,0.12)');hg.addColorStop(1,'transparent');
+    ctx.fillStyle=hg;ctx.fillRect(0,H*0.5,W,H*0.5);
+  }
+
+  // Ground shadow
+  const gs=ctx.createLinearGradient(0,H*0.85,0,H);
+  gs.addColorStop(0,'transparent');gs.addColorStop(1,'rgba(0,0,0,0.6)');
+  ctx.fillStyle=gs;ctx.fillRect(0,H*0.85,W,H*0.15);
+}
+
+function drawPlant(x,y,h,spread,col,stage,growth,pest,idx) {
+  const damaged = pest>60&&(idx%3===0);
+  const c = damaged?'#6a3a1a':col;
+  ctx.strokeStyle=c;ctx.lineWidth=1.5;
+  // Stem
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-h*0.6);ctx.stroke();
+  if(stage==='s1'||stage==='s2') {
+    ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y-h*0.55,2,4,0,0,Math.PI*2);ctx.fill();
+    return;
+  }
+  // Leaves
+  ctx.fillStyle=c;
+  ctx.beginPath();ctx.moveTo(x,y-h*0.3);ctx.quadraticCurveTo(x+spread,y-h*0.5,x+spread/2,y-h*0.6);ctx.quadraticCurveTo(x,y-h*0.4,x,y-h*0.3);ctx.fill();
+  ctx.beginPath();ctx.moveTo(x,y-h*0.35);ctx.quadraticCurveTo(x-spread,y-h*0.55,x-spread/2,y-h*0.65);ctx.quadraticCurveTo(x,y-h*0.45,x,y-h*0.35);ctx.fill();
+  if(stage==='s4'||stage==='s5'||stage==='harvest') {
+    const headCol=stage==='harvest'?'#c8a020':c;
+    ctx.fillStyle=headCol;
+    const hw=3+growth*5;const hh=8+growth*18;
+    ctx.beginPath();ctx.ellipse(x,y-h*0.88,hw,hh,0,0,Math.PI*2);ctx.fill();
+    if(stage==='s5'||stage==='harvest'){
+      ctx.strokeStyle=headCol;ctx.lineWidth=0.8;
+      for(let a=0;a<6;a++){const ang=a*(Math.PI/3);ctx.beginPath();ctx.moveTo(x+Math.cos(ang)*hw,y-h*0.88+Math.sin(ang)*hh*0.5);ctx.lineTo(x+Math.cos(ang)*(hw+4),y-h*0.88+Math.sin(ang)*hh*0.5-6);ctx.stroke();}
+    }
+  }
+}
+
+function drawChart() {
+  const W=chartCanvas.width,H=chartCanvas.height;
+  chartCtx.clearRect(0,0,W,H);
+  chartCtx.fillStyle='rgba(18,26,18,0)';chartCtx.fillRect(0,0,W,H);
+
+  // Grid
+  chartCtx.strokeStyle='rgba(82,196,106,0.08)';chartCtx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=H*0.1+i*(H*0.8)/4;chartCtx.beginPath();chartCtx.moveTo(40,y);chartCtx.lineTo(W-10,y);chartCtx.stroke();}
+  for(let i=0;i<=16;i++){const x=40+i*((W-50)/16);chartCtx.beginPath();chartCtx.moveTo(x,H*0.1);chartCtx.lineTo(x,H*0.9);chartCtx.stroke();}
+
+  // Axes labels
+  chartCtx.fillStyle='rgba(58,94,58,0.8)';chartCtx.font='10px Space Mono';
+  ['0','25','50','75','100'].reverse().forEach((v,i)=>{chartCtx.fillText(v,2,H*0.1+i*(H*0.8)/4+4);});
+
+  if(chartData.yield.length<2)return;
+  const drawLine=(data,color)=>{
+    chartCtx.strokeStyle=color;chartCtx.lineWidth=2;chartCtx.beginPath();
+    data.forEach((v,i)=>{
+      const x=40+i*((W-50)/16);const y=H*0.9-(v/100)*(H*0.8);
+      i===0?chartCtx.moveTo(x,y):chartCtx.lineTo(x,y);
+    });
+    chartCtx.stroke();
+    chartCtx.strokeStyle='transparent';
+  };
+  drawLine(chartData.yield,'rgba(82,196,106,0.9)');
+  drawLine(chartData.water,'rgba(74,158,255,0.7)');
+  drawLine(chartData.pest,'rgba(232,64,64,0.7)');
+
+  // Current week marker
+  if(simWeek>0&&simWeek<=16){
+    const mx=40+(simWeek-1)*((W-50)/16);
+    chartCtx.strokeStyle='rgba(82,196,106,0.4)';chartCtx.lineWidth=1;chartCtx.setLineDash([4,4]);
+    chartCtx.beginPath();chartCtx.moveTo(mx,H*0.1);chartCtx.lineTo(mx,H*0.9);chartCtx.stroke();
+    chartCtx.setLineDash([]);
+  }
+}
+
+function calcYield() {
+  const irr=parseInt(document.getElementById('sl-irr').value);
+  const fert=parseInt(document.getElementById('sl-fert').value);
+  const soil=parseInt(document.getElementById('sl-soil').value);
+  const sun=parseInt(document.getElementById('sl-sun').value);
+  const rain=parseInt(document.getElementById('sl-rain').value);
+  const temp=parseInt(document.getElementById('sl-temp').value);
+  const pest=calcPest();
+  const tempScore=temp<15?0.5:temp>38?0.3:temp>30?0.7:1;
+  const waterScore=Math.min((irr+rain)/120,1);
+  const base=(waterScore*0.35+fert/100*0.25+soil/100*0.2+sun/14*0.12+tempScore*0.08)*(1-pest/200);
+  return Math.min(Math.round(base*100),100);
+}
+function calcPest() {
+  const irr=parseInt(document.getElementById('sl-irr').value);
+  const pest=parseInt(document.getElementById('sl-pest').value);
+  const humidity=parseInt(document.getElementById('sl-rain').value);
+  const base=Math.max(0,(humidity-50)/2+(100-pest)/3-(irr-50)/4);
+  return Math.round(Math.min(base,95));
+}
+function calcWater() {
+  const irr=parseInt(document.getElementById('sl-irr').value);
+  const rain=parseInt(document.getElementById('sl-rain').value);
+  return Math.min(Math.round((irr+rain)/2),100);
+}
+
+function updateStats() {
+  const y=calcYield();const s=parseInt(document.getElementById('sl-soil').value);
+  const w=calcWater();const p=calcPest();
+  const field=parseInt(document.getElementById('sl-field').value);
+  const cropYield={wheat:4.5,rice:5.2,maize:6.1,cotton:1.8}[document.getElementById('sl-crop').value];
+  const rev=Math.round(y/100*cropYield*field*220);
+  document.getElementById('fs-yield').textContent=(y/100*cropYield).toFixed(1)+' t/ha';
+  document.getElementById('fs-yield').style.color=y>70?'#52c46a':y>40?'#f0a500':'#e84040';
+  document.getElementById('fsb-yield').style.width=y+'%';
+  document.getElementById('fs-soil').textContent=s+'%';
+  document.getElementById('fsb-soil').style.width=s+'%';
+  document.getElementById('fs-water').textContent=w+'%';
+  document.getElementById('fsb-water').style.width=w+'%';
+  document.getElementById('fs-pest').textContent=p+'%';
+  document.getElementById('fs-pest').style.color=p>60?'#e84040':p>30?'#f0a500':'#52c46a';
+  document.getElementById('fsb-pest').style.width=p+'%';
+  document.getElementById('fs-rev').textContent='₹'+rev.toLocaleString();
+  document.getElementById('fsb-rev').style.width=Math.min(rev/50000*100,100)+'%';
+}
+
+function addEvt(msg,cls='') {
+  const el=document.getElementById('event-log');
+  const sp=document.createElement('span');sp.className='ll '+cls;sp.textContent=msg;
+  el.appendChild(sp);el.scrollTop=el.scrollHeight;
+  evtLines.push(sp);if(evtLines.length>60){evtLines[0].remove();evtLines.shift();}
+}
+
+function updateSim() {
+  document.getElementById('cv-rain').textContent=document.getElementById('sl-rain').value+'%';
+  document.getElementById('cv-temp').textContent=document.getElementById('sl-temp').value+'°C';
+  document.getElementById('cv-sun').textContent=document.getElementById('sl-sun').value+'h';
+  document.getElementById('cv-irr').textContent=document.getElementById('sl-irr').value+'%';
+  document.getElementById('cv-fert').textContent=document.getElementById('sl-fert').value+'%';
+  document.getElementById('cv-pest').textContent=document.getElementById('sl-pest').value+'%';
+  document.getElementById('cv-soil').textContent=document.getElementById('sl-soil').value+'%';
+  document.getElementById('cv-field').textContent=document.getElementById('sl-field').value+' ha';
+  updateStats();drawFarm();drawChart();
+}
+
+function stepSim() {
+  if(simWeek>=16){stopSim();harvestComplete();return;}
+  simWeek++;
+  const y=calcYield();const p=calcPest();const w=calcWater();
+  chartData.yield.push(y);chartData.water.push(w);chartData.pest.push(p);
+  document.getElementById('co-week').textContent=`Week ${simWeek} — ${getCropStage(simWeek).replace('s','Stage ').replace('harvest','Harvest!')}`;
+  document.getElementById('co-growth').textContent=`Growth: ${Math.round(simWeek/16*100)}%`;
+  document.getElementById('co-threat').style.display=p>55?'block':'none';
+  document.getElementById('season-label').textContent=`Season ${simSeason} · Week ${simWeek} / 16`;
+  updateStats();drawFarm();drawChart();
+
+  // Event triggers
+  if(simWeek===3&&parseInt(document.getElementById('sl-irr').value)<40){addEvt('⚠ Wk3: Soil moisture critical — Butterfly risk HIGH','lr');}
+  if(simWeek===5&&p>50){addEvt('⚠ Wk5: Elevated pest pressure detected — 34% cascade risk','la');}
+  if(simWeek===7&&p>65){addEvt('🦠 Wk7: Fungal bloom risk — cascade chain confirmed','lr');}
+  if(simWeek===8){addEvt(`▸ Wk8: Mid-season check — yield forecast ${(y/100*4.5).toFixed(1)} t/ha`,'lg');}
+  if(simWeek===12){addEvt('▸ Wk12: Pre-harvest assessment initiated','lb');}
+  if(simWeek===14&&parseInt(document.getElementById('sl-irr').value)>70){addEvt('✓ Wk14: Optimal harvest window detected','lg');}
+  if(simWeek===16){addEvt(`✓ Season ${simSeason} complete — final yield: ${(y/100*4.5).toFixed(1)} t/ha`,'lg');}
+}
+
+function harvestComplete() {
+  const y=calcYield();
+  document.getElementById('co-week').textContent='Harvest Complete!';
+  addEvt(`🌾 Season ${simSeason} harvested — ${(y/100*4.5).toFixed(1)} t/ha`,'lg');
+}
+
+function toggleSim() {
+  if(simRunning){stopSim();}else{startSim();}
+}
+function startSim() {
+  if(simWeek>=16)return;
+  simRunning=true;
+  document.getElementById('btn-run').textContent='⏸ Pause';
+  document.getElementById('btn-run').classList.add('running');
+  simInterval=setInterval(stepSim,600);
+  addEvt(`▸ Season ${simSeason} started — week ${simWeek}/16`,'lb');
+}
+function stopSim() {
+  simRunning=false;
+  document.getElementById('btn-run').textContent='▶ Run Season';
+  document.getElementById('btn-run').classList.remove('running');
+  clearInterval(simInterval);
+}
+function resetSim() {
+  stopSim();
+  simWeek=0;chartData={yield:[],water:[],pest:[]};
+  document.getElementById('co-week').textContent='Week 0 — Pre-season';
+  document.getElementById('co-growth').textContent='Growth: 0%';
+  document.getElementById('co-threat').style.display='none';
+  document.getElementById('season-label').textContent=`Season ${simSeason} · Week 0 / 16`;
+  document.getElementById('btn-run').textContent='▶ Run Season';
+  updateStats();drawFarm();drawChart();
+  addEvt('↺ Season reset — ready to plant','lb');
+}
+function skipToHarvest() {
+  stopSim();
+  chartData={yield:[],water:[],pest:[]};
+  for(let i=0;i<16;i++){
+    simWeek=i+1;
+    chartData.yield.push(calcYield());
+    chartData.water.push(calcWater());
+    chartData.pest.push(calcPest());
+  }
+  simWeek=16;
+  document.getElementById('co-week').textContent='Harvest Complete!';
+  document.getElementById('co-growth').textContent='Growth: 100%';
+  document.getElementById('season-label').textContent=`Season ${simSeason} · Week 16 / 16`;
+  updateStats();drawFarm();drawChart();
+  addEvt(`⏩ Fast-forwarded to harvest — ${(calcYield()/100*4.5).toFixed(1)} t/ha`,'lg');
+}
+
+// Init
+updateSim();
+drawFarm();
+
+// Stat counter animation
+let sc=0;const scTarget=2048;const scTimer=setInterval(()=>{sc+=91;if(sc>=scTarget){sc=scTarget;clearInterval(scTimer);}document.getElementById('stat-sim').textContent=sc.toLocaleString();document.getElementById('hdr-sim').textContent=sc.toLocaleString()+' SIMS';},28);
+</script>
+</body>
+</html>
